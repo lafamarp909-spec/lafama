@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👑 LA FAMA RP 👑  · Catálogo de Peds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --morado:#c800ff;
+  --verde:#00e550;
+  --oscuro:#07040f;
+  --card-bg:#0d0d18;
+  --borde:rgba(200,0,255,0.18);
+}
+body{
+  background-color:var(--oscuro);
+  background-image:radial-gradient(ellipse at 20% 20%,rgba(200,0,255,0.07) 0%,transparent 60%),
+                   radial-gradient(ellipse at 80% 80%,rgba(0,229,80,0.05) 0%,transparent 60%);
+  min-height:100vh;
+  font-family:'Barlow',sans-serif;
+  color:#ddd;
+}
+
+/* ── HEADER ── */
+.header{
+  text-align:center;
+  padding:48px 20px 32px;
+  border-bottom:1px solid var(--borde);
+  position:relative;
+  overflow:hidden;
+}
+.header::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--morado),transparent);
+}
+.header-crown{font-size:22px;letter-spacing:10px;margin-bottom:8px;opacity:.7}
+.header-title{
+  font-family:'Rajdhani',sans-serif;
+  font-size:clamp(32px,7vw,64px);
+  font-weight:700;
+  color:#fff;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  line-height:1;
+}
+.header-title span{color:var(--morado)}
+.header-divider{
+  width:160px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--morado),transparent);
+  margin:14px auto;
+}
+.header-sub{
+  font-size:11px;letter-spacing:5px;
+  color:rgba(200,140,255,0.6);
+  text-transform:uppercase;margin-bottom:10px;
+}
+.header-info{
+  font-size:12px;color:rgba(255,255,255,0.45);
+  letter-spacing:1px;
+}
+.header-info span{color:var(--morado);font-weight:600}
+
+/* ── TABS ── */
+.tab-bar{
+  display:flex;
+  border-bottom:1px solid rgba(200,0,255,0.12);
+  background:#09091400;
+  overflow-x:auto;
+  scrollbar-width:none;
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(12px);
+  background:rgba(7,4,15,0.92);
+}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab{
+  flex:1;min-width:110px;
+  padding:14px 8px;
+  text-align:center;cursor:pointer;
+  font-family:'Rajdhani',sans-serif;
+  font-size:14px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);
+  border-bottom:2px solid transparent;
+  transition:all .2s;white-space:nowrap;
+  user-select:none;
+}
+.tab:hover{color:rgba(200,0,255,0.65);background:rgba(200,0,255,0.04)}
+.tab.active{color:var(--morado);border-bottom-color:var(--morado);background:rgba(200,0,255,0.06)}
+.tab-icon{font-size:20px;display:block;margin-bottom:3px}
+
+/* ── SECTIONS ── */
+.section{display:none;padding:28px 20px;max-width:1280px;margin:0 auto}
+.section.active{display:block}
+.section-header{margin-bottom:20px}
+.section-title{
+  font-family:'Rajdhani',sans-serif;font-size:18px;
+  font-weight:700;color:var(--verde);
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:3px;
+}
+.section-desc{font-size:12px;color:rgba(255,255,255,0.28);letter-spacing:1px}
+
+/* ── GRID ── */
+.ped-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
+  gap:14px;
+}
+
+/* ── PED CARD ── */
+.ped-card{
+  background:var(--card-bg);
+  border:1px solid rgba(200,0,255,0.14);
+  border-radius:10px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .22s,border-color .22s,box-shadow .22s;
+  position:relative;
+}
+.ped-card:hover{
+  border-color:rgba(200,0,255,0.6);
+  transform:translateY(-4px);
+  box-shadow:0 12px 32px rgba(200,0,255,0.18);
+}
+
+/* imagen / placeholder */
+.ped-img{
+  width:100%;
+  aspect-ratio:3/4;      /* proporción vertical: ideal para personajes */
+  position:relative;
+  overflow:hidden;
+  background:#12101a;
+}
+.ped-img img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:top center;
+  display:block;
+  transition:transform .3s;
+}
+.ped-card:hover .ped-img img{transform:scale(1.04)}
+.ped-img .placeholder{
+  width:100%;height:100%;
+  display:flex;align-items:center;
+  justify-content:center;
+  font-size:64px;
+  background:linear-gradient(160deg,#12101a,#1a1025);
+}
+
+/* badge */
+.badge{
+  position:absolute;top:8px;left:8px;
+  font-size:9px;font-weight:700;
+  padding:3px 9px;border-radius:4px;
+  letter-spacing:1.5px;text-transform:uppercase;
+  z-index:2;
+}
+.badge-new{background:rgba(0,229,80,0.92);color:#003a15}
+.badge-hot{background:rgba(255,60,60,0.92);color:#fff}
+.badge-rare{background:rgba(160,50,255,0.92);color:#f0d0ff}
+
+/* info */
+.ped-info{padding:11px 12px 14px}
+.ped-name{
+  font-family:'Rajdhani',sans-serif;
+  font-size:14px;font-weight:700;
+  color:#e5e5e5;text-transform:uppercase;
+  letter-spacing:.5px;line-height:1.2;
+  margin-bottom:6px;
+}
+.ped-price{
+  font-family:'Rajdhani',sans-serif;
+  font-size:17px;font-weight:700;
+  color:var(--verde);
+}
+.ped-price small{font-size:9px;color:rgba(255,255,255,0.2);font-family:'Barlow',sans-serif;margin-left:3px}
+
+/* ── MODAL ── */
+.modal-wrap{
+  display:none;
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.88);
+  z-index:200;
+  align-items:center;justify-content:center;
+  padding:16px;
+}
+.modal-wrap.open{display:flex}
+.modal{
+  background:#0f0f1c;
+  border:1px solid rgba(0,229,80,0.28);
+  border-radius:12px;
+  width:100%;max-width:700px;
+  overflow:hidden;
+  box-shadow:0 0 60px rgba(0,229,80,0.08);
+  max-height:92vh;
+  overflow-y:auto;
+}
+.modal::-webkit-scrollbar{width:4px}
+.modal::-webkit-scrollbar-thumb{background:rgba(200,0,255,0.3);border-radius:2px}
+
+.modal-head{
+  background:rgba(0,229,80,0.06);
+  padding:14px 18px;
+  border-bottom:1px solid rgba(0,229,80,0.12);
+  display:flex;justify-content:space-between;align-items:center;
+  position:sticky;top:0;z-index:1;
+  background:#0f0f1c;
+  border-bottom:1px solid rgba(0,229,80,0.15);
+}
+.modal-title{
+  font-family:'Rajdhani',sans-serif;
+  font-size:18px;font-weight:700;
+  color:var(--verde);text-transform:uppercase;letter-spacing:2px;
+}
+.modal-close{
+  background:none;
+  border:1px solid rgba(255,255,255,0.12);
+  color:rgba(255,255,255,0.45);
+  width:28px;height:28px;border-radius:5px;
+  cursor:pointer;font-size:13px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s;
+}
+.modal-close:hover{border-color:rgba(255,255,255,0.35);color:#fff}
+
+.modal-body{padding:20px}
+
+/* fotos en modal */
+.modal-photos{
+  display:flex;gap:10px;margin-bottom:16px;
+}
+.modal-photo-col{flex:1;text-align:center}
+.modal-photo-label{
+  font-size:9px;color:rgba(200,0,255,0.6);
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:5px;
+}
+.modal-photo-col img{
+  width:100%;border-radius:7px;
+  border:1px solid rgba(200,0,255,0.25);
+  object-fit:cover;object-position:top;
+  max-height:260px;
+  background:#12101a;
+  cursor:zoom-in;
+  transition:border-color .2s, transform .2s;
+}
+.modal-photo-col img:hover{
+  border-color:rgba(200,0,255,0.7);
+  transform:scale(1.02);
+}
+/* lightbox */
+.lightbox{
+  display:none;
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.96);
+  z-index:999;
+  align-items:center;justify-content:center;
+  cursor:zoom-out;
+  padding:20px;
+}
+.lightbox.open{display:flex}
+.lightbox img{
+  max-width:90vw;
+  max-height:90vh;
+  border-radius:10px;
+  border:1px solid rgba(200,0,255,0.5);
+  object-fit:contain;
+  box-shadow:0 0 60px rgba(200,0,255,0.2);
+}
+.lightbox-close{
+  position:fixed;top:16px;right:20px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.2);
+  color:#fff;width:38px;height:38px;
+  border-radius:50%;font-size:16px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  z-index:1000;transition:background .15s;
+}
+.lightbox-close:hover{background:rgba(255,255,255,0.18)}
+.modal-emoji-big{
+  text-align:center;font-size:88px;
+  line-height:1;margin-bottom:14px;
+}
+.modal-cat{
+  text-align:center;font-size:10px;
+  color:rgba(0,229,80,0.45);
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;
+}
+.modal-desc{
+  font-size:13px;color:rgba(200,200,200,0.5);
+  line-height:1.75;margin-bottom:16px;
+}
+.price-row{
+  background:rgba(0,229,80,0.05);
+  border:1px solid rgba(0,229,80,0.18);
+  border-radius:7px;padding:13px 16px;
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:16px;
+}
+.price-lbl{font-size:9px;color:rgba(0,229,80,0.45);letter-spacing:2px;text-transform:uppercase;margin-bottom:3px}
+.price-big{
+  font-family:'Rajdhani',sans-serif;
+  font-size:25px;font-weight:700;color:var(--verde);
+}
+.how-box{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:7px;padding:13px 16px;
+  margin-bottom:16px;
+}
+.how-title{font-size:9px;color:var(--verde);letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+.how-step{
+  font-size:12px;color:rgba(200,200,200,0.45);
+  padding:4px 0;display:flex;gap:10px;line-height:1.5;
+}
+.how-step b{color:rgba(0,229,80,0.65);min-width:16px}
+.btn-cerrar{
+  width:100%;background:rgba(0,229,80,0.08);
+  border:1px solid rgba(0,229,80,0.35);
+  color:var(--verde);padding:11px;
+  font-family:'Rajdhani',sans-serif;
+  font-size:14px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  border-radius:6px;cursor:pointer;transition:all .2s;
+}
+.btn-cerrar:hover{background:rgba(0,229,80,0.18)}
+
+/* ── FOOTER ── */
+.footer{
+  border-top:1px solid rgba(200,0,255,0.2);
+  margin-top:32px;padding:28px 20px;
+  text-align:center;
+  font-size:12px;color:rgba(255,255,255,0.4);
+  letter-spacing:1.5px;line-height:2;
+}
+.footer a{color:var(--morado);text-decoration:none;font-weight:600}
+
+@media(max-width:480px){
+  .ped-grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+  .section{padding:18px 12px}
+  .modal-photos{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ HEADER ══════════════════ -->
+<div class="header">
+  <div class="header-crown">👑 LA FAMA RP 👑</div>
+  <div class="header-title">👑 LA <span>FAMA</span> RP 👑</div>
+  <div class="header-divider"></div>
+  <div class="header-sub">FiveM · Catálogo Oficial de Personajes</div>
+  <div class="header-info">
+    <span>📸</span> Toma captura &nbsp;·&nbsp;
+    <span>📨</span> Envía DM al admin &nbsp;·&nbsp;
+    <span>✅</span> Recibe tu ped
+  </div>
+</div>
+
+<!-- ══════════════════ TABS ══════════════════ -->
+<div class="tab-bar">
+  <div class="tab active" onclick="showTab('nino',this)">
+    <span class="tab-icon">🧒</span>Niño
+    </div>
+     <div class="tab active" onclick="showTab('nina',this)">
+    <span class="tab-icon">👧</span>Niña
+  </div>
+  <div class="tab" onclick="showTab('Adolescentes',this)">
+    <span class="tab-icon">👧 🧑  </span>Adolescentes
+  </div>
+  <div class="tab" onclick="showTab('Otros',this)">
+    <span class="tab-icon">👽</span>Otros
+  </div>
+</div>
+
+<!-- ══════════════════ SECCIONES ══════════════════ -->
+<div id="tab-nino"        class="section active"><div class="section-header"><div class="section-title">🧒 Niño</div><div class="section-desc">Peds infantiles · Perfectos para rol familiar o civil</div></div><div class="ped-grid" id="grid-nino"></div></div>
+<div id="tab-nina"        class="section active"><div class="section-header"><div class="section-title">👧 Niña</div><div class="section-desc">Peds infantiles · Perfectos para rol familiar o civil</div></div><div class="ped-grid" id="grid-nina"></div></div>
+<div id="tab-Adolescentes" class="section"><div class="section-header"><div class="section-title">👧 🧑 Adolescentes</div><div class="section-desc">Peds jóvenes · Estudiantes, skaters, pandilleros jóvenes</div></div><div class="ped-grid" id="grid-Adolescentes"></div></div>
+<div id="tab-Otros"        class="section"><div class="section-header"><div class="section-title">👽 Otros</div><div class="section-desc">Peds únicos · Criaturas, robots y personajes especiales</div></div><div class="ped-grid" id="grid-Otros"></div></div>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<div class="footer">
+  ⚡ 👑 LA FAMA RP 👑 ⚡ &nbsp;·&nbsp;
+  <a href="https://discord.gg/mJEh67eXD" target="_blank">discord.gg/mJEh67eXD</a>
+  &nbsp;·&nbsp; Captura + DM al admin para comprar
+</div>
+
+<!-- ══════════════════ MODAL ══════════════════ -->
+<div class="modal-wrap" id="modalWrap" onclick="bgClose(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title" id="m-name">-</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- fotos (se muestran si el ped tiene img) -->
+      <div class="modal-photos" id="m-photos" style="display:none">
+        <div class="modal-photo-col">
+          <div class="modal-photo-label">Frente</div>
+          <img id="m-front" src="" alt="Frente" onclick="openLightbox(this.src)">
+        </div>
+        <div class="modal-photo-col">
+          <div class="modal-photo-label">Espalda</div>
+          <img id="m-back" src="" alt="Espalda" onclick="openLightbox(this.src)">
+        </div>
+      </div>
+      <!-- emoji (se muestra si no hay img) -->
+      <div class="modal-emoji-big" id="m-emoji"></div>
+      <div class="modal-cat" id="m-cat">-</div>
+      <p class="modal-desc" id="m-desc">-</p>
+      <div class="price-row">
+        <div>
+          <div class="price-lbl">Precio</div>
+          <div class="price-big" id="m-price">-</div>
+        </div>
+        <div id="m-badge"></div>
+      </div>
+      <div class="how-box">
+      </div>
+      <button class="btn-cerrar" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ LIGHTBOX ══════════════════ -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="Vista grande">
+</div>
+
+<!-- ══════════════════ DATOS ══════════════════ -->
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  CÓMO AGREGAR IMÁGENES:                                      ║
+  ║                                                              ║
+  ║  Cada ped tiene estos campos:                                ║
+  ║    name  → nombre del ped                                    ║
+  ║    emoji → se muestra si NO hay imagen                       ║
+  ║    price → precio (ej: "$15.000")                            ║
+  ║    badge → "new" | "hot" | "rare" | null                     ║
+  ║    desc  → descripción corta                                 ║
+  ║    img   → RUTA de la foto frontal (ej: "fotos/ped1.png")    ║
+  ║    imgB  → RUTA de la foto trasera (opcional, usa img si no) ║
+  ║                                                              ║
+  ║  Si img = "" o no existe → se muestra el emoji               ║
+  ║  Puedes poner URL externas también:                          ║
+  ║    img: "https://i.imgur.com/TU_IMAGEN.png"                  ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+<script>
+const PEDS = {
+
+  /* ══════════ NIÑO ══════════ */
+  nino: [
+    {
+      name:  "Baby Male 46",
+      price: "$5 USD",
+      img:   "https://i.ibb.co/x8mNLQrf/Baby-Male-front-png.png",
+      imgB:  "https://i.ibb.co/twsSFsKj/Baby-Male-back-png.png"
+      /* ⚠️ Si la foto no carga, sube la imagen a imgur.com y usa ese link */
+    },
+    {
+      name:  "Baby Male 45",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1365803904415301715/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.37.40.56.png?ex=6a1ea442&is=6a1d52c2&hm=6d52007f91b16660f0e90d77235ae487eb5a5c0f893febe35304f7bf220e8eca&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1365803905480527872/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.37.47.98.png?ex=6a1ea442&is=6a1d52c2&hm=241f54eee335ecd54d53fb78dbf9a7b0f2b4cc3b6e64edff854cc328a0947bb0&=&format=webp&quality=lossless&width=1756&height=856"
+      /* ⚠️ Si la foto no carga, sube la imagen a imgur.com y usa ese link */
+    },
+    {
+      name:  "Baby Male 44",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1365803304118124714/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.37.23.93.png?ex=6a1ea3b3&is=6a1d5233&hm=004f38c5eb59aa6fa9fa5c476b059cebf20104b4ef801826e4af88e36b4c929d&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1365803305376419972/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.37.31.29.png?ex=6a1ea3b3&is=6a1d5233&hm=0546537741c79fdb92082a8029fb6ecda1a70b973740ae0eceb7f25ef04babb8&=&format=webp&quality=lossless&width=1756&height=856"
+    },
+    {
+      name:  "Baby Male 43",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1365800658745425950/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.35.13.32.png?ex=6a1ea13c&is=6a1d4fbc&hm=5902e966935763b70ee076c587e0b2f0890424e6dec769b85ce78ccaa2618bce&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1365800660108443692/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.35.20.65.png?ex=6a1ea13c&is=6a1d4fbc&hm=b3529af858c2d8da0cb614f02ebd3a4b9abcbbdf3fcc2e2cb41aae9c8c10859f&=&format=webp&quality=lossless&width=1756&height=856"
+    },
+    {
+      name:  "Baby Male 42",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1365800039938523378/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.34.29.12.png?ex=6a1ea0a8&is=6a1d4f28&hm=42267c2dbda46448cf91e7393738795ace5f6fd518e4b5aa89df9269f41dab15&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1365800041159200849/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.34.37.21.png?ex=6a1ea0a9&is=6a1d4f29&hm=106d58e1431d8013bcf2fd9ff3da479211ac20eeba37ea10c28bde58d2576d23&=&format=webp&quality=lossless&width=1756&height=856"
+    },
+    {
+      name:  "Baby Male 40",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1313901688247287818/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.50.32.29.png?ex=6a1f01cd&is=6a1db04d&hm=2c6b29cf51f3273808f6a267c45e841a9ea404709d56719c983afbbfb666a44e&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1313901689715032214/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.50.40.55.png?ex=6a1f01cd&is=6a1db04d&hm=91fb5cc2b42f76be97362401c0f7af9455468d2dfb82e3db32a1f4814d6523c7&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Male 39",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1313899357728149574/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.49.14.96.png?ex=6a1effa1&is=6a1dae21&hm=2247d32bec3ba4cd962d41828d399e77f42825148b900b762e005bbad60594ec&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1313899359334567966/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.49.23.21.png?ex=6a1effa2&is=6a1dae22&hm=ce79da2f9b97fe3dc49023c4d73a5100c9e35f2d92a1c3794ec7d1ca5b52f16c&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Male 38",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1313897472518520882/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.48.35.14.png?ex=6a1efde0&is=6a1dac60&hm=0193c5c1e88ddb170ffb93b89f2a0879012bceeaf54cde00fa111dfb0087170c&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1313897473860964392/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.48.43.17.png?ex=6a1efde0&is=6a1dac60&hm=9a08df50237cb9539644978ba12d6e2f7e24f17be4527f2649da4749d4f100e5&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Male 37",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1313896894467936286/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.48.52.94.png?ex=6a1efd56&is=6a1dabd6&hm=f5b673834b3b301ceed9445c3cbd1626330c0659fe5e9c16add3f672a0e29ebf&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1313896895818498168/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.49.02.33.png?ex=6a1efd56&is=6a1dabd6&hm=cabb0823a48a7eb91ffa511d28bcda2fd1a7470ec907a524ebece85e7ee1364d&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Male 36",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1313893982513926174/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.50.49.38.png?ex=6a1efaa0&is=6a1da920&hm=04b1064d8e8a8dfe120b728ee12e5526de103011a5970c61d62ad2681845701d&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1313893984279728148/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.50.57.29.png?ex=6a1efaa0&is=6a1da920&hm=6f40c695f26213947157bc033259a47c549190171db47c029ad2197a4b1851b7&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+     {
+      name:  "Baby Male 34",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307815208332300399/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.11.23.83.png?ex=6a1e9e13&is=6a1d4c93&hm=e396bcd8be9a3f3f37187933d87f795bdfa18af7bdf1e81398e394c4c740d391&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307815209578270820/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.11.33.66.png?ex=6a1e9e13&is=6a1d4c93&hm=f4731ac92801a4631f93d22fad7023e7834c8c5aac1af8f6c1949c3e82288e1c&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+     {
+      name:  "Baby Male 33",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307814370583248957/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.10.49.24.png?ex=6a1f460b&is=6a1df48b&hm=cd829d489233d42f47a42093a25fae792e92aff2ddf909ba1c4b44fd83b5b22e&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307814371874967602/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.10.57.16.png?ex=6a1e9d4c&is=6a1d4bcc&hm=d87411798cb290b658bed98f416dfd5982a91a2543acd431345785e20c5a89b0&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+     {
+      name:  "Baby Male 32",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307813592770281544/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.03.58.39.png?ex=6a1e9c92&is=6a1d4b12&hm=d32b3f0bf3a1d9af33c4cd88ab8e90d1993746e01e168dff9353c93732fe7e13&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307813594351538246/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.04.08.86.png?ex=6a1e9c92&is=6a1d4b12&hm=ceebb030581ce7223364d0ed4d712ef95b655b812cefa60c80244f43c703e371&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+     {
+      name:  "Baby Male 31",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307813004078878802/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.03.17.51.png?ex=6a1e9c06&is=6a1d4a86&hm=4e6cf6719c3a978a98a7dcb080e13238c72c0eb9150fe98dbf1e4d465c92d9f4&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307813005299286118/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.03.26.74.png?ex=6a1e9c06&is=6a1d4a86&hm=69a5e7d3831d85bc5c05e358cad2365fe2745b975b9d85f9048bf33031735ef8&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+     {
+      name:  "Baby Male 30",
+      price: "$5 USD",
+      img:   "https://cdn.discordapp.com/attachments/1231275081322336256/1307812695629627524/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.02.37.87.png?ex=6a1e9bbc&is=6a1d4a3c&hm=f6aaaabb47543f37b15f28b488f6451b59927e439e44979a8b2e46d4f80ddc8a&",
+      imgB:  "https://cdn.discordapp.com/attachments/1231275081322336256/1307812697945149460/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.02.47.34.png?ex=6a1e9bbd&is=6a1d4a3d&hm=55097044860a696b50358b3288b617e04c56a10db180e58cc8c05d662cabc987&"
+    },
+     {
+      name:  "Baby Male 29",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307812349012607037/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.02.14.08.png?ex=6a1e9b69&is=6a1d49e9&hm=0f933e33bcd7d9e48617f66bf6e7ecdd4f20fa050931270248590dc5318ca7cc&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307812350279024760/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.02.24.39.png?ex=6a1e9b6a&is=6a1d49ea&hm=3395baf3c9c13ff624f37fbe0819fcd7ba228896aced26d2c32d442f3e873ed7&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+     {
+      name:  "Baby Male 28",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307812040936525926/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.10.32.27.png?ex=6a1e9b20&is=6a1d49a0&hm=3fa676693ed7196ef02c9c20b42bf1f631dff013c90f0d54ba7f475e33d388f6&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307812042136096819/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.10.39.71.png?ex=6a1e9b20&is=6a1d49a0&hm=f9124fcfae4faa4770ba7f7618f098661bb2ab766241b457187f54c3b6fd237e&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Male 27",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307811692679528448/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.10.15.70.png?ex=6a1e9acd&is=6a1d494d&hm=35f0988036b53e00b2e1ba3ada7fbedc1bb923fe87972ed17de24f96b9f8a7ed&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307811693858127922/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.10.22.99.png?ex=6a1e9acd&is=6a1d494d&hm=8725c38d1c4edaa61d8b4f17269722b6f2d77ee1e124db347457a8ca7671f3b6&=&format=webp&quality=lossless&width=1750&height=856"
+    },  
+    {
+      name:  "Baby Male 26",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307811323555352617/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.09.59.56.png?ex=6a1e9a75&is=6a1d48f5&hm=5e743a75a820f376a0a20936f9247a6588d0bbeb32f390cf87565c17e1d9f7aa&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307811324801056788/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.10.06.70.png?ex=6a1e9a75&is=6a1d48f5&hm=e95ee68010a2316856002e53a1ab3a5238bbe4bd2aecb7eac78698186726a605&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Male 25",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307810969421873162/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.09.41.32.png?ex=6a1e9a21&is=6a1d48a1&hm=6eec1efe16aa11d2fa6494b8c4cbf209aa528e4a6e6091f926e1817c1a5a7898&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307810970881626246/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.09.50.26.png?ex=6a1e9a21&is=6a1d48a1&hm=07f45f58f8339b6d0df67100da8d84e13be7c1d860442f8674afe3735b09a967&=&format=webp&quality=lossless&width=1750&height=856"
+    },  
+    {
+      name:  "Baby Male 24",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307810621772791869/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.09.07.17.png?ex=6a1e99ce&is=6a1d484e&hm=16af10ad836b7ff1c0e59bb2e92aadcf00f659d0b314f7a54d330baebce7bf02&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307810622993596628/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.09.15.92.png?ex=6a1e99ce&is=6a1d484e&hm=6e8b7bc8608a935ae81d4bf25a717db83740013b0c390b6e559158b7fb68afaf&=&format=webp&quality=lossless&width=1750&height=856"
+    },  
+    {
+      name:  "Baby Male 23",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307810283086942228/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.08.49.73.png?ex=6a1e997d&is=6a1d47fd&hm=a7f5889918737130b0696398923980e16086af4a45e2936512bbe53570b4279f&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307810284634771596/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.08.56.94.png?ex=6a1e997d&is=6a1d47fd&hm=a91400f1f3f7c0bb08b456da88b4fa65d7d19100aa38bb123d391c0707df0f7c&=&format=webp&quality=lossless&width=1750&height=856"
+    },  
+    {
+      name:  "Baby Male 22",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307809248201281637/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.08.27.66.png?ex=6a1e9886&is=6a1d4706&hm=ed1816519ec1df36514f6271070c6d23c98cac00ca5c126220dc3a5405fe8c75&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307809249748975758/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.08.37.32.png?ex=6a1e9887&is=6a1d4707&hm=748d83d9e3fef91a67af18a5a4a313942aacc85d6bc109bd7f1fe57ca2adb377&=&format=webp&quality=lossless&width=1750&height=856"
+    },  
+    {
+      name:  "Baby Male 21",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307808653188927508/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.07.48.85.png?ex=6a1e97f8&is=6a1d4678&hm=661a4c6c938abc8eaa2a0d1986bc02d4f2bbe1800499cd4ba56656fa54bd33ce&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307808654354944140/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.07.56.07.png?ex=6a1e97f9&is=6a1d4679&hm=a4debcfa1179ac57477ef0501af2fbaeaeeba6baf7b57807c20613950954c251&=&format=webp&quality=lossless&width=1750&height=856"
+    },  
+    {
+      name:  "Baby Male 20",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307808323508240478/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.07.26.38.png?ex=6a1e97aa&is=6a1d462a&hm=88da00f64e3ff8f4fea9ff278fa20c2ba69f03e27f5552db10e9657b60586e32&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307808325211263036/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.07.34.25.png?ex=6a1e97aa&is=6a1d462a&hm=82b1f3c942d513a3422cc6d3244a80c20a6e0cc6cb16296b49b2b683b5287df8&=&format=webp&quality=lossless&width=1750&height=856"
+    },  
+    {
+      name:  "Baby Male 19",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307807756035817573/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.07.07.71.png?ex=6a1e9722&is=6a1d45a2&hm=ea5002e619b2fc50b247cc46709f6057cdab422eaca830eeec1b81d367a08f03&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307807757692309656/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.07.15.82.png?ex=6a1e9723&is=6a1d45a3&hm=2ee83169bcefcb3324fd92444c1c3acfb8009d7a9982a6a1d623cedde4d600a9&=&format=webp&quality=lossless&width=1750&height=856"
+    },  
+    {
+      name:  "Baby Male 18",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307805294843269272/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.57.52.57.png?ex=6a1e94d8&is=6a1d4358&hm=31e9abfee20f4ef535aec38245ac053002cc63c562bcb35acec223276825a547&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://cdn.discordapp.com/attachments/1231275081322336256/1307805296592158822/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.58.02.58.png?ex=6a1e94d8&is=6a1d4358&hm=ebdffa39d4f99de2e3375096ba3c361b3f2ba2a63bed7ca95ca12fabad42ffba&"
+    },  
+    {
+      name:  "Baby Male 17",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307804573699805204/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.57.08.99.png?ex=6a1f3cec&is=6a1deb6c&hm=db113f1f4e3a135e9e805fccb06b595cda127c3e50160420d84f8036a804c956&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307804575062954095/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.57.18.44.png?ex=6a1f3cec&is=6a1deb6c&hm=c14d29aa89ec52c0d003bb80b6ce6217828300249001bd8941d0bbefa9e00fb5&=&format=webp&quality=lossless&width=1750&height=856"
+    },  
+    {
+      name:  "Baby Male 16",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307803481544851566/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.56.16.81.png?ex=6a1f3be7&is=6a1dea67&hm=90fc2ad88238e3ad19ef9bfb58649a5477891a14745311803780bbef4b4ca0f2&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307803483096744046/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.56.24.12.png?ex=6a1f3be8&is=6a1dea68&hm=c6d424380d8d2ea505927bd6ff037d0ad415046febe821091af51a2e3abed37e&=&format=webp&quality=lossless&width=1750&height=856"
+    }, 
+    {
+      name:  "Baby Male 15",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307802517383675934/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.55.23.53.png?ex=6a1f3b01&is=6a1de981&hm=0f9b274d44ef7874c409def25408e95d1dbfb918b9e3cf4b69c70ebbf68d6160&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307802518692171786/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.55.31.13.png?ex=6a1f3b02&is=6a1de982&hm=6d1205b7230f9dcbe9c08a2a9683fb3dc4d3725f034098d65ac10a0371817232&=&format=webp&quality=lossless&width=1750&height=856"
+    },  
+    {
+      name:  "Baby Male 14",
+      price: "$5 USD",
+      img:   "https://cdn.discordapp.com/attachments/1231275081322336256/1307802044962439290/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.54.49.21.png?ex=6a1f3a91&is=6a1de911&hm=71fc76382e27c2e08c9a828039a29b368bc24ac3762ddb39ad5f45fd2fc67de3&",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307802046077997116/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.55.02.97.png?ex=6a1f3a91&is=6a1de911&hm=5d96b42d141defc69b8c68a228b3dcdfe4d0dc836823609d77afe99234082fca&=&format=webp&quality=lossless&width=1750&height=856"
+    },  
+    {
+      name:  "Baby Male 13",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1286427262903648329/Grand_Theft_Auto_V_Screenshot_2024.09.14_-_15.10.12.59.png?ex=6a1f4040&is=6a1deec0&hm=bb95d0f528166f3d214223531b9e0a8b1b961e573e8d84da2b5eecd6967250c2&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  ""
+    },  
+    {
+      name:  "Baby Male 13",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1286427264120131684/Grand_Theft_Auto_V_Screenshot_2024.09.14_-_15.10.19.64.png?ex=6a1f4040&is=6a1deec0&hm=d643e018e8867869ecfa1d23fb012d1573cbe303dcbadbb81bffade920b65117&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  ""
+    },  
+    {
+      name:  "Baby Male 13",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1286427265437270138/Grand_Theft_Auto_V_Screenshot_2024.09.14_-_15.10.26.84.png?ex=6a1f4040&is=6a1deec0&hm=305c7bf7b11abdf27e26fba4c318d6844b4afa4a5ee67f9769147b0c6ecd5024&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  ""
+    },  
+    {
+      name:  "Baby Male 12",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1286426741186756729/Grand_Theft_Auto_V_Screenshot_2024.09.14_-_15.09.21.62.png?ex=6a1f3fc3&is=6a1dee43&hm=034b93e410b6c89b12edd49539c34364366d2488d49407282f3f36da36728dca&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  ""
+    },  
+    {
+      name:  "Baby Male 12",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1286426742256566272/Grand_Theft_Auto_V_Screenshot_2024.09.14_-_15.09.33.57.png?ex=6a1f3fc4&is=6a1dee44&hm=f615bf5d31efe886fbec4957dbf8cd0deb27500ba465cd0a661fd5cae45818e9&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  ""
+    },  
+    {
+      name:  "Baby Male 12",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1286426743489695865/Grand_Theft_Auto_V_Screenshot_2024.09.14_-_15.09.40.100.png?ex=6a1f3fc4&is=6a1dee44&hm=fb98bfe01f0e9c2f294e31efbae250e8a5b37e36ad74a3a3a3b14820883cfec0&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  ""
+    },  
+    {
+      name:  "Baby Male 12",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1286426744747851847/Grand_Theft_Auto_V_Screenshot_2024.09.14_-_15.09.49.82.png?ex=6a1f3fc4&is=6a1dee44&hm=238e53a178faefa6cc07004972aab90d801967dcfc39621f4513050d5c40231e&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  ""
+    },  
+    {
+      name:  "Baby Male 11",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1286421277979971656/Grand_Theft_Auto_V_Screenshot_2024.09.14_-_15.03.40.49.png?ex=6a1f3aad&is=6a1de92d&hm=312f83d84b6fe920d93d7fd64e762176806c2740f68e205098fe393bfd6589f8&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  ""
+    },  
+    {
+      name:  "Baby Male 11",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1286421279196446760/Grand_Theft_Auto_V_Screenshot_2024.09.14_-_15.03.52.27.png?ex=6a1f3aad&is=6a1de92d&hm=7cc41ef79346b8516c1209c36dd0eafffd8d42bcac3fcb44783317843ed4ca90&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  ""
+    },  
+    {
+      name:  "Baby Male 11",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1286421280437833768/Grand_Theft_Auto_V_Screenshot_2024.09.14_-_15.03.59.36.png?ex=6a1f3aad&is=6a1de92d&hm=6327a56f8209a2ff7e96a10bc142c422e7604d9b30d3038e4217b21dfe686dd7&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  ""
+    },    
+    {
+      name:  "Baby Male 11",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1286421281541193871/Grand_Theft_Auto_V_Screenshot_2024.09.14_-_15.04.06.68.png?ex=6a1f3aae&is=6a1de92e&hm=b350f845e0d4cedc3b2fe84a4a2e2c83b4fc7820bf1ab8107133370416515d27&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  ""
+    },     
+    {
+      name:  "Baby Male 11",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1286421282984034315/Grand_Theft_Auto_V_Screenshot_2024.09.14_-_15.04.20.61.png?ex=6a1f3aae&is=6a1de92e&hm=6dca9e88b5d5d414742b295ce3d0071978fdb5da3ce27ae98ec68f7a398665a4&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  ""
+    },     
+    {
+      name:  "Baby Male 10",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282437031938621490/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_19.02.26.79.png?ex=6a1f3c8e&is=6a1deb0e&hm=1e6495ee32a52d985b27bc81ba68b80f359b38f69e3a978c7b1623707aded074&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282437033348042852/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_19.02.34.49.png?ex=6a1f3c8f&is=6a1deb0f&hm=424102b4e08e0c424d5e015b4d85816a7c778376c51ad297db167e3249da9805&=&format=webp&quality=lossless&width=1750&height=856"
+    },     
+    {
+      name:  "Baby Male 9",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282435788474159187/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.59.33.24.png?ex=6a1f3b66&is=6a1de9e6&hm=8f1c1db6c936fd894484d50a792defc916f6c4ba5e53a81a2d0fb789b41e00ac&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282435789799686366/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.59.40.63.png?ex=6a1f3b66&is=6a1de9e6&hm=0f95957a0b5b7ad8438fccca6ca5c43d15f2baf63753400033b38d1d6bd9257d&=&format=webp&quality=lossless&width=1750&height=856"
+    },     
+    {
+      name:  "Baby Male 8",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282432499837960192/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.51.37.91.png?ex=6a1f3856&is=6a1de6d6&hm=eec01293ff79b1097b82e596f97904589824173e1ea17cd713e0e3d16f776717&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282432501041729587/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.51.47.85.png?ex=6a1f3856&is=6a1de6d6&hm=f6eb5a396c695d075967be27de93272a4ba047300825f84b9c2e5af2732a6546&=&format=webp&quality=lossless&width=1750&height=856"
+    },     
+    {
+      name:  "Baby Male 7",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282430804395556874/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.47.48.63.png?ex=6a1f36c2&is=6a1de542&hm=040d8bed393025ab7eba3cd5b37c10fd2413e0bd917a6b96333501401252e030&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282430805435748444/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.47.56.05.png?ex=6a1f36c2&is=6a1de542&hm=15707abf3a7d9afd345e477d4e952ba994b40a0e61b9733bb087b9c8d8a7f6bf&=&format=webp&quality=lossless&width=1750&height=856"
+    },     
+    {
+      name:  "Baby Male 6",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282430040612671658/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.43.42.55.png?ex=6a1f360c&is=6a1de48c&hm=b325f4c9a082a8cffd11510d12182fdb6673b880c9e1f2ddb9e56da56a1cfa57&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282430041778819124/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.43.54.12.png?ex=6a1f360c&is=6a1de48c&hm=41817303fa51516e06d255255c760c7371274c7232afbc60e5088074c4161494&=&format=webp&quality=lossless&width=1750&height=856"
+    },     
+    {
+      name:  "Baby Male 5",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282429542174167080/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.43.23.17.png?ex=6a1f3595&is=6a1de415&hm=0615cd27e1d2a3fce526ad28b0820baee93d098eca89048f6648ace0eeaa54c8&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282429543398903992/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.43.32.27.png?ex=6a1f3595&is=6a1de415&hm=9bf7ab86e40e9ed5cc796ed2aaa34953bdd541cda9bad0fcd5343d212ac5148a&=&format=webp&quality=lossless&width=1750&height=856"
+    },     
+    {
+      name:  "Baby Male 4",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282428933282730014/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.43.04.81.png?ex=6a1f3504&is=6a1de384&hm=0afda3ce6ac0df2d86f8537f969d30899b5837a8a17ab228582d51a7df563262&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282428934608261140/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.43.12.90.png?ex=6a1f3504&is=6a1de384&hm=b37e30fb041fcea3edb6460e48e15ed49febcf72e6fa7f4da7fdf8e14b0f4778&=&format=webp&quality=lossless&width=1750&height=856"
+    },     
+    {
+      name:  "Baby Male 3",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282418462341201930/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.44.27.36.png?ex=6a1f2b43&is=6a1dd9c3&hm=c6031347387fa3487deb5fa9821755f43c666e0e925e137242a11968f9d78a5e&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282418463679316149/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.44.34.83.png?ex=6a1f2b43&is=6a1dd9c3&hm=6128eea7ed067bee9164317bc1e31316858c12549492dbf5060386d8d1ddf60a&=&format=webp&quality=lossless&width=1750&height=856"
+    },     
+    {
+      name:  "Baby Male 2",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282417950845964348/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.44.04.73.png?ex=6a1f2ac9&is=6a1dd949&hm=35e0560087ad5e3c0bcd76beff8acd8905e9edb07525a26147a00531449ccb93&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282417952171233370/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.44.15.32.png?ex=6a1f2ac9&is=6a1dd949&hm=736c55eaae8a8a35929a278f89465470d6f422c9f0f3e0c306eeb2db0ff7e384&=&format=webp&quality=lossless&width=1750&height=856"
+    },     
+    {
+      name:  "Baby Male 1",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282413323362762802/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.40.53.15.png?ex=6a1f267a&is=6a1dd4fa&hm=508454c7ff383c6913d06db9d234ab888c510dda5e2a7bc785f518b295bb4cbb&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282413324671123627/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.41.00.55.png?ex=6a1f267a&is=6a1dd4fa&hm=20279f998aaed2fce8444a9f9c964665562c0e767d82836c796695875cad5c8f&=&format=webp&quality=lossless&width=1750&height=856"
+    },      
+    {
+      name:  "Alia Robinson",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282399916433604720/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.39.38.75.png?ex=6a1f19fd&is=6a1dc87d&hm=da2fa740251c7793fb46c49244d9362c770bc00eaafc0779306575671e4cf6ac&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282399917817729064/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.39.54.05.png?ex=6a1f19fe&is=6a1dc87e&hm=609d8836cb1dcd7d65a6dc5e8eb5acd693bca1d53968e06009b5dbf474e88a19&=&format=webp&quality=lossless&width=1750&height=856"
+    },      
+    {
+      name:  "Baby Male",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1259390665301692516/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.21.34.68.png?ex=6a1f1c34&is=6a1dcab4&hm=0d62c9db3af92b70389ba5da22c9836e9d43f228a221f43ee0d58dd9931c88a1&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1259390667453501460/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.21.44.31.png?ex=6a1f1c35&is=6a1dcab5&hm=fe1efb8b3645107224a5f55c37df5ea406f764115292b44473ce758fbf725b07&=&format=webp&quality=lossless&width=1750&height=856"
+    },      
+    {
+      name:  "Tim Yellow Bear Jumper",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1259390254750896168/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.18.00.64.png?ex=6a1f1bd3&is=6a1dca53&hm=a6f8ef2e1fc3971414d8cfc27b0907728d21bb25a12c07696017790b6127b14a&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1259390255853998100/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.18.07.81.png?ex=6a1f1bd3&is=6a1dca53&hm=e82c9715a78d971fac6f256a60420b62dd9adea1367d03bb51fe9e449505c7ec&=&format=webp&quality=lossless&width=1750&height=856"
+    },      
+    {
+      name:  "Tim Supreme Outfit",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1259389805037617182/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.16.26.29.png?ex=6a1f1b67&is=6a1dc9e7&hm=f18d6c37f25cf6cba053ca4d6787e409589db01bc00c41f7371ad898b63fadf2&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1259389806300106853/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.16.34.30.png?ex=6a1f1b68&is=6a1dc9e8&hm=90726a3d4ade4fd7db45db2d565b66374750e6a0611f93cb8f203f5e698e332b&=&format=webp&quality=lossless&width=1750&height=856"
+    },      
+    {
+      name:  "Tim Suit",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1259389414136746057/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.15.39.49.png?ex=6a1f1b0a&is=6a1dc98a&hm=8f575b17743fb8ec30c7de8e1816236be9b9d0f1a783360c7023a73358b4b28d&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1259389415294373928/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.15.47.64.png?ex=6a1f1b0a&is=6a1dc98a&hm=05b3b98d59c9f972067a929f602356eb7c510830548a8d15f4f89413ba95caba&=&format=webp&quality=lossless&width=1750&height=856"
+    },      
+    {
+      name:  "Tim Smart Jeans Blue Jacket",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1259388943925776464/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.14.37.89.png?ex=6a1f1a9a&is=6a1dc91a&hm=ab1e11f069b890faa99f26ea802a7f69b6a8bc978b8fbc583105be21f3bf9a78&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1259388945331126272/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.14.50.50.png?ex=6a1f1a9a&is=6a1dc91a&hm=df3277225d2e8b45c507ed3c0983d8208b06c2cdffb8385fcc55b0747970535d&=&format=webp&quality=lossless&width=1750&height=856"
+    },      
+    {
+      name:  "Tim Red Kenzo",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1259388538236178572/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.14.06.04.png?ex=6a1f1a39&is=6a1dc8b9&hm=28d24a57d3f687654744f688c90b3b4f2146ea35223ade01c00ca33d81d2c4fb&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1259388539490144277/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.14.21.82.png?ex=6a1f1a3a&is=6a1dc8ba&hm=c4c77dc82beeb0ce9889a39abbd631cc4eeaeef429ed62a65dab8e9192b1a3d6&=&format=webp&quality=lossless&width=1750&height=856"
+    },      
+    {
+      name:  "Tim Red Coat Hat",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1259388169292480584/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.13.33.29.png?ex=6a1f19e1&is=6a1dc861&hm=29dc67c6cd00e3e13ac646f78c342fac87816e0a1d020e0173cea0ba514ee32f&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1259388170382868520/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.13.40.76.png?ex=6a1f19e2&is=6a1dc862&hm=4655c20089468311f4dc1c617a11d14ca8255a57347974dec237408c3593c75b&=&format=webp&quality=lossless&width=1750&height=856"
+    },      
+    {
+      name:  "Tim Red Coat",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1259387655918194708/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.12.47.04.png?ex=6a1f1967&is=6a1dc7e7&hm=1c2d0d705d993d9af6ccca91bd34c95e4e819ceb750fbedd189b08fbdd0e353f&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1259387657461563484/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.12.54.65.png?ex=6a1f1967&is=6a1dc7e7&hm=dff6a45c275f977a56751a4e2bc6d51637d97e2c22a76a76e2c1c1c5930db2b2&=&format=webp&quality=lossless&width=1750&height=856"
+    },      
+    {
+      name:  "Tim Red Bear Onesie",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1259387012922867782/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.11.47.94.png?ex=6a1f18ce&is=6a1dc74e&hm=9e2992d62936eab1827fb0e7c14a7d7aec5b23cb0d4dc4dfb82ed7f6ea980ad7&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1259387014285889546/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.11.55.10.png?ex=6a1f18ce&is=6a1dc74e&hm=4e74302739260c7a25d0c6d3e878a6b616aaa468ab09e5ce68907bdbf1b92891&=&format=webp&quality=lossless&width=1750&height=856"
+    },      
+    {
+      name:  "Tim Red Bag",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1259386450072309800/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.11.12.89.png?ex=6a1f1847&is=6a1dc6c7&hm=d914b727534489f018dddd0541dc660ff895307f25494373ad0eef14891bd16a&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1259386451372802129/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.11.19.99.png?ex=6a1f1848&is=6a1dc6c8&hm=75b12f4389b1ca6573e8c01dfc82ac0f9849616efdbc659a1a72bef107d123de&=&format=webp&quality=lossless&width=1750&height=856"
+    },      
+    {
+      name:  "Tim Pikachu",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1259386023268585482/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.10.54.58.png?ex=6a1f17e2&is=6a1dc662&hm=3ec4da10a7fe9344da1dfa566e34df050043d242ca92d113c642872122980e22&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1259386024686256128/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.11.01.70.png?ex=6a1f17e2&is=6a1dc662&hm=69cdf01619aff3d6179617904653ba94a83845e423467820704f7a7946d2c0b2&=&format=webp&quality=lossless&width=1750&height=856"
+    },      
+    {
+      name:  "Tim Liverpool Home Kit",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1259385566311612547/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.06.53.19.png?ex=6a1f1775&is=6a1dc5f5&hm=da5ba38b0150a729f8a6d18c854d7de3049292df546dc8e1df23a70dfd399db8&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1259385567737806848/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_21.07.00.78.png?ex=6a1f1775&is=6a1dc5f5&hm=4bec67485dcfff4a84cc39846ec638cf63a08537afbab06412027162574577c6&=&format=webp&quality=lossless&width=1750&height=856"
+    },      
+    {
+      name:  "Tim Brown Bear Onesie",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1259384014490439700/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_20.59.11.35.png?ex=6a1f1603&is=6a1dc483&hm=3306ef982ff82dfc9150476788a18b90d74b97bba895b8ecb697895e7d079bfc&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1259384015539146855/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_20.59.18.96.png?ex=6a1f1603&is=6a1dc483&hm=8f987b5b6615a8672aa49146718b8561f37c22978abafcc54c92ca9db34c33e7&=&format=webp&quality=lossless&width=1750&height=856"
+    },      
+    ],
+
+     /* ══════════ NIÑA ══════════ */
+  nina: [
+    {
+      name:  "Baby Female 35",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1365809835634851950/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.32.48.57.png?ex=6a1f5288&is=6a1e0108&hm=9621dd43ff382157a541696b0434cb5da7879460be9dfd49a222a492c3a2f802&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1365809837253988452/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.32.58.02.png?ex=6a1f5288&is=6a1e0108&hm=f809d4e32bd14447aa8f100bfe40e1f286b2a38c04499dc5968532c2fc880b32&=&format=webp&quality=lossless&width=1756&height=856"
+      /* ⚠️ Si la foto no carga, sube la imagen a imgur.com y usa ese link */
+    },
+     {
+      name:  "Baby Female 34",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1365807630429323394/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.40.58.29.png?ex=6a1f507a&is=6a1dfefa&hm=cb497b3a92e5584ba894d1f3e3e554d7a0171e989bb6ab6e434b0dcc71dfdcee&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1365807631574368286/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.41.05.67.png?ex=6a1f507a&is=6a1dfefa&hm=07fe6ddb083f9da0d5fa6ffa5621ae9e763455fee2ed11d4ec7a128dac988065&=&format=webp&quality=lossless&width=1756&height=856"
+    },
+     {
+      name:  "Baby Female 33",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1365806081426718830/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.40.06.81.png?ex=6a1f4f09&is=6a1dfd89&hm=2307340f28c6e56f89125a7bfaff4360e42e313ca5452320c462cdacfa7c41e1&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1365806082626420877/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.40.14.31.png?ex=6a1f4f09&is=6a1dfd89&hm=476a1940179fe9136ccb1148d80f30dc832569b8948f9788e9b25969ecfe7235&=&format=webp&quality=lossless&width=1756&height=856"
+    },
+    {
+      name:  "Baby Female 32",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1365804629014741092/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.39.01.04.png?ex=6a1f4dae&is=6a1dfc2e&hm=5f49108928873864eb9b2a37d5096c350f61d9640104cb59a335249bbb1875fe&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1365804630101196810/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.39.08.29.png?ex=6a1f4daf&is=6a1dfc2f&hm=b82c924f1bdddf93969bb8efd0845934be6dc1c822592c0f3ef2e4cd33ac844b&=&format=webp&quality=lossless&width=1756&height=856"
+    },
+    {
+      name:  "Baby Female 31",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1365801755690139801/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.36.44.82.png?ex=6a1f4b01&is=6a1df981&hm=dde966cc22985756e1a1252f012f3a83311e3953987499c5aadc05c915f98111&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1365801757510467644/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.36.52.67.png?ex=6a1f4b02&is=6a1df982&hm=0c6ce3bbab68687f9a9d05676f6608345c6bdc778405e39d3a2e3cb96195d1dd&=&format=webp&quality=lossless&width=1756&height=856"
+    },
+    {
+      name:  "Baby Female 29",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1313907256240242758/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.53.41.56.png?ex=6a1f06fd&is=6a1db57d&hm=54875c251de6ddf4b837e2a380c0a519f4b77f9cbc834fe1e98063f00fed8a9d&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1313907257418973265/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.53.48.68.png?ex=6a1f06fd&is=6a1db57d&hm=d42e0b6dd9b992b9856af8e3e44eb8cedc934a0ec61509be44cfa12b8687654c&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 28",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1313906896503050370/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.53.24.58.png?ex=6a1f06a7&is=6a1db527&hm=15ab765d1c706ae6121e63d2bd22957fda24d72ae6ada98c22f08b42b0fb37a9&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1313906897866461224/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.53.31.73.png?ex=6a1f06a7&is=6a1db527&hm=e040864837cfc8494f6fd3c9eea7365f39d172ee6dfcb2f60864b9cb962d0774&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 27",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1313905903568814110/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.52.27.89.png?ex=6a1f05ba&is=6a1db43a&hm=6d252cae11d63eeb209008a8a506421d0f17319fd8ad24e7047000152b621b1a&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1313905904927768626/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.52.35.14.png?ex=6a1f05ba&is=6a1db43a&hm=adfce6c7b19af4593e63cbe3ceca10d3346adf1aacaf70bd57c74fa5b35fcc77&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 26",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1313905013411545189/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.52.10.90.png?ex=6a1f04e6&is=6a1db366&hm=f55234b4de1d4725de3b1ce199871d96902e770730542465bfeab2bb438b74e5&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1313905014946660424/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.52.18.36.png?ex=6a1f04e6&is=6a1db366&hm=3a47fd5644e3d288a85ab922e9638e11c61c54678c9ec8526297b43a974c2c9f&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 25",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1313896417114193930/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.48.17.39.png?ex=6a1efce4&is=6a1dab64&hm=71e0cb351b0b5e76c7a9cbc855b7e24b1147ec395241e6cd018e60535dc40943&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1313896418309836840/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.48.25.07.png?ex=6a1efce5&is=6a1dab65&hm=5aa92b97b279eebc2611338d2cf20aec97f45a1153ccb263f4221f6c62bc7aed&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 24",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1313896002435944459/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.48.00.87.png?ex=6a1efc81&is=6a1dab01&hm=598c163f1844268f9dc0b2b74c56a83fe326a06ef585637bd718fc48cca394af&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1313896003996352573/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.48.08.18.png?ex=6a1efc82&is=6a1dab02&hm=9d554c53187f7c782ca0b3ea331399327b647c38809b327074224f5dea12097e&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 23",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1313894833412247603/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.46.56.34.png?ex=6a1efb6b&is=6a1da9eb&hm=c7f34749894cfd1c5c1540c059f83a149d78be6b87ef5d9abb524b260ed62769&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1313894835010142289/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.47.03.67.png?ex=6a1efb6b&is=6a1da9eb&hm=28794a672d5ea2bf6fb6f334ddfec91327c9f28b69f9a02b56f5155e3c6fb6dd&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 22",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1312922375125209220/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.46.19.15.png?ex=6a1ebd7f&is=6a1d6bff&hm=35ac56eaefc195c9e4f351185bd40a886f093e42d52b025119d3f0b723451407&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1312922376547078195/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.46.26.75.png?ex=6a1ebd7f&is=6a1d6bff&hm=11ec91b319a49e132feadce5af1f965aa64b426829c65901d368fcef77f96005&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 21",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1312908256632377545/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.44.17.83.png?ex=6a1eb059&is=6a1d5ed9&hm=e4cb786521bce36f72472f6787cd9369a05e8c84b000e296102cf511de39290d&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1312908258167619584/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.44.25.19.png?ex=6a1eb059&is=6a1d5ed9&hm=5aa10426a7cff54665fd0fd6f477aa82103be0180b60ad5c629eabd8bf129e1c&=&format=webp&quality=lossless&width=1750&height=856"
+    },{
+      name:  "Baby Female 20",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307816017069735978/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.12.19.56.png?ex=6a1f4794&is=6a1df614&hm=df2ca047b68d55629f24bcee6841ab365edb1f98b625363ed33ec33371ecfb50&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307816018508382288/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.12.29.24.png?ex=6a1f4794&is=6a1df614&hm=71c0fcbbdee75f46b1d996586350facc70070f403f6eabb7a0fa38f17f7029ac&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 19",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307815582258692227/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.11.43.03.png?ex=6a1f472c&is=6a1df5ac&hm=3985e00dc736b176cae70e0533387efd51b826e5406445817bcb1029595e7895&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307815583559192586/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.11.51.91.png?ex=6a1f472d&is=6a1df5ad&hm=3d742d78e33683d01bd0363ec6d8d5dd4ad1ba9d07dde7d3cdaee684de36ac2f&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 18",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307814773236437072/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.11.07.34.png?ex=6a1f466b&is=6a1df4eb&hm=cb16ba501099f69b510dccbf767a83664b79535f44cfdc6f05719e7ecfeaba15&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307814774507180132/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.11.14.60.png?ex=6a1f466c&is=6a1df4ec&hm=c10d691a6d1901e566cfab5a7200903f13a65f39b1ddf7b883072ac4b8d799b1&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 17",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307813912212803745/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.12.01.77.png?ex=6a1f459e&is=6a1df41e&hm=3fa2fd36bf317058f66d99655e7df5e3197670a1fe63f3c1a183f24e3f4d12af&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307813913584341162/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.12.09.70.png?ex=6a1f459f&is=6a1df41f&hm=dedf2d7a68edc2d8f7807b76b12503368ba7437caaccf64f2a4b7a597e38272a&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 16",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307807393194704989/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.01.53.48.png?ex=6a1f3f8c&is=6a1dee0c&hm=79dd3616943ff1f2fc9a3f4115096d93732e08a8791fe2abd98f5d82ed8ad1ff&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307807394604126210/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.02.04.06.png?ex=6a1f3f8c&is=6a1dee0c&hm=52a8af829f62c05c8bd91412c3da69c94d96d1037628fa60dc8a739beacecc9f&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 15",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307807048255143976/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.00.26.81.png?ex=6a1f3f3a&is=6a1dedba&hm=4b36b59f183595f021df614cbcebc0f5f0cfeaa3abcacded35bf459d4a416822&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307807049505181766/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.00.41.41.png?ex=6a1f3f3a&is=6a1dedba&hm=1eec101535434d5a3e2e4a7cd33b1ef9e1975e9c558b3858f8e3b60fe8a3c6bf&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 14",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307806682503708672/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.00.01.79.png?ex=6a1f3ee2&is=6a1ded62&hm=c5e5e4d5e58f1a543ab618b8c776855fd30c1c71c4993ecd6712034975db8598&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307806683870793819/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_16.00.12.76.png?ex=6a1f3ee3&is=6a1ded63&hm=9cf88f4998c436621f276c5c0936b5afd09ea05e21210e1e8976c5a91e2c546d&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 13",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307806088258912336/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.58.41.19.png?ex=6a1f3e55&is=6a1decd5&hm=418ae6247bae0fe008b02028575c97e0f025852256f2d6ea783d3d2ee16b8427&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307806089504493609/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.58.49.04.png?ex=6a1f3e55&is=6a1decd5&hm=3772a28ed4fbde62fd0c3057a355bc89d644d209a85e6e59ef88e91afbc10e51&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 12",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307805678710161418/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.59.22.65.png?ex=6a1f3df3&is=6a1dec73&hm=7d30dad6e525c636ff0d5a012fd6c8a80453fce9d4cebd10a483e3d68598a4c3&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307805680069251093/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.59.33.03.png?ex=6a1f3df3&is=6a1dec73&hm=3322608a268654b4ac1699e3d31d8f0250c366f4272719a87a68d457cc483f3c&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 11",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307804910804533330/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.57.32.92.png?ex=6a1f3d3c&is=6a1debbc&hm=bfc784ed485fe95de7a13b00d14982ecbc758af4f154ba367275287a7bbaa4e7&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307804912238985308/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.57.41.90.png?ex=6a1f3d3c&is=6a1debbc&hm=dfdfce8d4bfd3f3b5de242e7d7e5cf419cbdf416991fda40e12696bd461a0e35&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 10",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307804012841799761/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.56.39.28.png?ex=6a1f3c66&is=6a1deae6&hm=18507211baf0c178a872fb6ef9680a156a19ca19c6721b4c7319c4160756e3cd&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307804014314000525/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.56.48.65.png?ex=6a1f3c66&is=6a1deae6&hm=8da67ff036cbe666f7c1c5fdece86c3e64fd6150587df904cdb9132a46e52ad8&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 9",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1307803123271864501/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.55.47.49.png?ex=6a1f3b92&is=6a1dea12&hm=a06776ee0e791cf6fefb5fb5bd39330726e06bafc3ec8e42da91a37387f0c9ca&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1307803124689535097/Grand_Theft_Auto_V_Screenshot_2024.11.04_-_15.55.59.21.png?ex=6a1f3b92&is=6a1dea12&hm=0b7bf3550152e9518da3cacdfd98ad07a571f037295e80b1f496de86a5591a76&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 8",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1286427681075761204/Grand_Theft_Auto_V_Screenshot_2024.09.14_-_15.21.39.91.png?ex=6a1f40a3&is=6a1def23&hm=f3a2ea0da05d2c63609a57a1124ff79a1917bc91a7796c9dc3d109a66431fb49&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  ""
+    },
+    {
+      name:  "Baby Female 8",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1286427682212544593/Grand_Theft_Auto_V_Screenshot_2024.09.14_-_15.21.47.09.png?ex=6a1f40a4&is=6a1def24&hm=216a606e40756eebd39f61c71eb40417afc302079a8bc94ed84e9fd918521558&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1286427683663908926/Grand_Theft_Auto_V_Screenshot_2024.09.14_-_15.22.00.39.png?ex=6a1f40a4&is=6a1def24&hm=67920aa762cc096af5c1bd11d30af1d977f44df7555648d9e853d2bc02da1002&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 6",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282417578815520819/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.42.45.15.png?ex=6a1f2a70&is=6a1dd8f0&hm=d77949b5ee93fd1085a521c054bd5f910752a4cd3faa914762de2ba99584243b&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282417580052709396/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.42.53.89.png?ex=6a1f2a71&is=6a1dd8f1&hm=49127bab54d43337e033eac60d2589843474449319c5d977d58e7c260d67682b&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 5",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282417233510797422/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.42.26.86.png?ex=6a1f2a1e&is=6a1dd89e&hm=5c239e3610a036cf78f3e0f852fcba25ff5edfbb861fb554a56d2c8004ec2455&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282417234731335854/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.42.34.28.png?ex=6a1f2a1e&is=6a1dd89e&hm=f877a0d9768924d9e6b1a26f7944dc49f239cbee5b1ca6d34f75722ddf9e4099&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 4",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282416724129480814/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.42.06.54.png?ex=6a1f29a5&is=6a1dd825&hm=22dce35a13114d8439b99233904f442bd8671485903d99c68ee40104f4752166&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282416725157089401/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.42.16.47.png?ex=6a1f29a5&is=6a1dd825&hm=48b77bb81967ae81879a4c486913744d937de88f40fe74fdfb5a1f56aeb67d6f&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 3",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282416344570003587/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.41.48.09.png?ex=6a1f294a&is=6a1dd7ca&hm=4c8a9588378d9f6ccaaac3d63e20730fb3af329400cdd2de113b811970fc2eff&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282416345698406634/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.41.56.04.png?ex=6a1f294a&is=6a1dd7ca&hm=028e37e501341b3b2ffa6ba66dc4b4e68f3e432fb3d5ebd89b9e4f9aca85e6e6&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female 2",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282415818663137400/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.41.30.83.png?ex=6a1f28cd&is=6a1dd74d&hm=c154c2122083ce292ab1d1b1b0aceced4842bd8daae4081eeecaeb0a0405f99b&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282415819728359444/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.41.38.11.png?ex=6a1f28cd&is=6a1dd74d&hm=91c3b25db59b8212e3973bd7c1fa55982f6b85b8c02e19d8e1d55f40647e3240&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Baby Female",
+      price: "$5 USD",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282414763254485074/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.41.10.23.png?ex=6a1f27d1&is=6a1dd651&hm=5d21e4b9da517d7dda92767099587fe689bc491a816a0367e97d2dcdf7c7cb06&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282414764592464033/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.41.19.90.png?ex=6a1f27d1&is=6a1dd651&hm=9302525ed84eee1858efa8f60231e41a6cf99ce18ec3f2dc772dbada714b3ea0&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    ],
+
+  /* ══════════ ADOLESCENTES ══════════ */
+  Adolescentes: [
+    {
+      name:  "Child Male 28",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1365809359409512599/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.43.33.48-2.png?ex=6a1f5216&is=6a1e0096&hm=c73f0c0d500d47702826ae6afa4a7752280d4691851382639148401aeed86571&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1365809360613408778/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.43.42.85.png?ex=6a1f5217&is=6a1e0097&hm=1e96ecb9bd3a044eb28b5689de4b174f013054bd075ab09a7ef22757745d0ff4&=&format=webp&quality=lossless&width=1756&height=856"
+    },
+    {
+      name:  "Child Male 27",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1365808886879228055/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.42.50.77.png?ex=6a1f51a6&is=6a1e0026&hm=2f01b7eb12a0347911a2f0494a76674b562fb8eb3afd904e4556e50d70df6d2d&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1365808888120741908/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.42.58.67.png?ex=6a1f51a6&is=6a1e0026&hm=91c321ca8b970707fb49e372ee9f2656e63d1c7cb460ed9c03a118eb69d3ed52&=&format=webp&quality=lossless&width=1756&height=856"
+    },
+    {
+      name:  "Child Male 26",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1365808354609467542/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.42.30.56.png?ex=6a1f5127&is=6a1dffa7&hm=741042b1196031a78f647be7eb01659b599bf01b85bfd222fa1db80503c831cf&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1365808355746119732/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.42.37.94.png?ex=6a1f5127&is=6a1dffa7&hm=0a6b46b4c005294fbb2e779dbd6301b3f53c7b6978ce69844d3fbd29884c4e6a&=&format=webp&quality=lossless&width=1756&height=856"
+    },
+    {
+      name:  "Child Male 25",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1365807098084065431/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.40.41.42.png?ex=6a1f4ffb&is=6a1dfe7b&hm=afd891d784aa423088610e642fdf22ec1edb74f2547d509bcf80b68ce730c160&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1365807099065405550/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.40.48.89.png?ex=6a1f4ffb&is=6a1dfe7b&hm=a3a521dbeb48973cb8ff4e53fc220fbf4a18a96528fb1ea1af2416b15998de0e&=&format=webp&quality=lossless&width=1756&height=856"
+    },
+    {
+      name:  "Child Male 24",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1365806478342225981/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.40.22.77.png?ex=6a1f4f67&is=6a1dfde7&hm=3261da7e8a88e772113152ff370d93ef1642a1a5bdfdb36118114b44f7a37dde&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1365806479525023754/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.40.30.23.png?ex=6a1f4f68&is=6a1dfde8&hm=cc0d6d6d0102db56e6422c52602b276f7f58fec8d1da0479c23c018c2e13e0d5&=&format=webp&quality=lossless&width=1756&height=856"
+    },
+    {
+      name:  "Child Male 23",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1365805616454434826/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.33.25.52.png?ex=6a1f4e9a&is=6a1dfd1a&hm=2b36dbd42628d67223ab5de2cc802f09fa14bdc211ce926506aa891e8f0a59e6&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1365805617603805246/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.33.39.16.png?ex=6a1f4e9a&is=6a1dfd1a&hm=47f479dfe2f2a66441de219162f507c3af2fe8833e301964456d0aa9592eacc0&=&format=webp&quality=lossless&width=1756&height=856"
+    },
+    {
+      name:  "Child Male 22",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1365802226286854244/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.37.02.68.png?ex=6a1f4b72&is=6a1df9f2&hm=f93a3df2b9f2a4785438a40048d8460aa4aa95234cb4abfc5961fd6e520a4f01&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1365802227612258325/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.37.14.79.png?ex=6a1f4b72&is=6a1df9f2&hm=13525a2db525959db7eb0bd5b2bc3030d87ba7a8d126e7c9ba77c15cc79bb62c&=&format=webp&quality=lossless&width=1756&height=856"
+    },
+    {
+      name:  "Child Male 21",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1313903604423462922/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.51.33.54.png?ex=6a1f0396&is=6a1db216&hm=6db7b60d211579e3b2a6977e25974b98a6a54e619438373e8d655bf01d516569&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1313903605480423495/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.51.40.66.png?ex=6a1f0396&is=6a1db216&hm=af10f3654014d1c1f7b545cf9fab3fc0b06be8852f86a9f457b73a13a45a7cad&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Male 20",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1313900690816503859/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.49.59.98.png?ex=6a1f00df&is=6a1daf5f&hm=68787889ed924a1f3819ec931d7b6500f657ae8678b9710bf6d397c0bde598f4&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1313900692133384222/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.50.07.61.png?ex=6a1f00e0&is=6a1daf60&hm=46b057eaf8691a1bd4a15aee616ee60ca95c1365de417ddc7e4fa25aa7ccd96e&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Male 19",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1312921717634633768/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.46.00.47.png?ex=6a1f65a2&is=6a1e1422&hm=18cf408fcc9ee1b031bbd55510a1eacb70758bcaf7959848a2f320c5e119037d&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1312921719144452166/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.46.09.18.png?ex=6a1f65a2&is=6a1e1422&hm=c3b288064b384b01f8133750e445c90cf8950448c4db8cdda1b9a5046b7aa8f0&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Male 18",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1312917980811886614/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.45.11.35.png?ex=6a1f6227&is=6a1e10a7&hm=7c4ec9bb99e3004268faa1c136bf486db8070688c658ee2eef4036d7cd377228&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1312917981956804638/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.45.18.38.png?ex=6a1f6227&is=6a1e10a7&hm=65a22ac7397ce0aceeafd8b720541c42d3b81e54bf79d38b9810b876e9a5038a&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Male 17",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1312908699911716996/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.44.52.61.png?ex=6a1f5982&is=6a1e0802&hm=77603d3e8667434a1edcda8615118cdcbb5b7611d85c05139bfd04ef543de21a&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1312908701190983680/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.45.02.10.png?ex=6a1f5983&is=6a1e0803&hm=17734a11260dbed0bda57634ce06f714da39ecb86edbe3a6e7f569a5dabbd7af&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Male 16",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1312907743497162832/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.43.32.63.png?ex=6a1f589e&is=6a1e071e&hm=7924dc5e636ac87a46bf8e2939310e4460aa454c6e3cec9d7871ec1e45473418&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1312907744596070480/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.43.42.17.png?ex=6a1f589e&is=6a1e071e&hm=e752274afbdb6f17f6798423e4d5ab1edd714fdbd0c30c7906be2a8def378894&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Male 15",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1312907384330522644/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.43.16.14.png?ex=6a1f5849&is=6a1e06c9&hm=66a13789d250ed4505df74b333c62327846d66ce4f170a5b39a4b46c5d2e9cd5&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1312907386066960394/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.43.24.47.png?ex=6a1f5849&is=6a1e06c9&hm=ddf9e71f02dcbdec44023cdb86e932dd81f4ec3f2f83efc7f777b2d7b78f17b0&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Male 14",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1312906847392632842/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.42.56.93.png?ex=6a1f57c9&is=6a1e0649&hm=54c42e184ee348317602f82c627f91d6b8380120c1390dee62d05c4c3ea739ec&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1312906848835342346/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.43.05.44.png?ex=6a1f57c9&is=6a1e0649&hm=7e8b50f500678261726cf0807be4b62d525e846693b7cbc5b41adaaf551635ca&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Male 13",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1312905985819410533/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.42.39.37.png?ex=6a1f56fb&is=6a1e057b&hm=62a7f6de5ad00734094692d25d0b8ef99a1aa08d2240b72b01f8ea27936c6b24&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1312905987186757683/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.42.47.96.png?ex=6a1f56fb&is=6a1e057b&hm=cebb491917dbebaef94a27f10986d6e773874c2190498b38e7cad48dd08e5bd7&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Male 11",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282435419602157698/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.45.17.18.png?ex=6a1f3b0e&is=6a1de98e&hm=adc0e9163ecbcfdc395259ce1b23bd92bb05f84c528614ed14686785d34d1a56&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282435420747206828/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.45.36.52.png?ex=6a1f3b0e&is=6a1de98e&hm=cf0fa82ca22b40936eaa76694d9bfa97bb39981ed3e853cb67fbdfcc5909105e&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Male 10",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282434844722462753/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.58.49.93.png?ex=6a1f3a85&is=6a1de905&hm=843261bc33106db946cfc7aacbc27a043a62fcce59e7d65c6980875de0e89c40&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282434845955457217/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.58.58.60.png?ex=6a1f3a85&is=6a1de905&hm=343f26cefa8b6df1af35badc793b76a4048a36da0ed2c673b3b565e9067868a4&=&format=webp&quality=lossless&width=1750&height=856  "
+    },
+    {
+      name:  "Child Male 9",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282434411760980184/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.58.29.93.png?ex=6a1f3a1e&is=6a1de89e&hm=355cf541743f81562f3c7d9609940c8814c2db8208e5b53b1f7ae652781c1597&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282434413006819450/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.58.38.67.png?ex=6a1f3a1e&is=6a1de89e&hm=6619a80980eb5759da440651743c85614812b2bc21e04ed4684381537f692111&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Male 8",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282433992578302043/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.58.13.66.png?ex=6a1f39ba&is=6a1de83a&hm=152eae6f43b038ce044bde5c2a3281a7e3a2cd9f3061debd864cbcfc41a765f4&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282433994025078897/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.58.21.08.png?ex=6a1f39ba&is=6a1de83a&hm=e67b70471a26d164f8f6baaf787b295a25e23e4459125ce6457404e0569f0400&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Male 7",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282433607440269332/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.54.18.90.png?ex=6a1f395e&is=6a1de7de&hm=e872ba0d165a23c32e8170483365eb528d47bcd1c11b6c1978e32cf0dc425eda&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282433608761475102/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.54.26.21.png?ex=6a1f395e&is=6a1de7de&hm=38415efbe5e56a1e3a6531ef416e516c69d2b2de2c696d4772b61b65480b69e0&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Male 6",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282433307765903431/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.54.00.18.png?ex=6a1f3917&is=6a1de797&hm=fbe95ca453d88f50a1f9db9c82653dcb136f0a4482a8623318556d84bafbb3c2&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282433308914880664/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.54.07.80.png?ex=6a1f3917&is=6a1de797&hm=09b852c28a569449ab86ee80d192f5d9418667c44584fb85c86ee7eea80cf0fb&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Male 5",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282432873919418479/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.51.59.04.png?ex=6a1f38af&is=6a1de72f&hm=f7796d092d2faa060381321f1d2a038e0de17e7096d758b85bcef9d0edc9a8c6&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282432875551002686/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.52.07.11.png?ex=6a1f38af&is=6a1de72f&hm=2871f39689a30fdb06c38c770fafd8709d6cea8a9a8a7733ac09bd0fbf04e8c6&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Male 4",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282432220539261070/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.50.06.13.png?ex=6a1f3813&is=6a1de693&hm=fbb885b83963c772b27438d735587ae0cfc9c109dfcb761535ede7b15d40f68f&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282432221889691710/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.50.13.47.png?ex=6a1f3814&is=6a1de694&hm=67eb57e50b4c2959e11d64d3ded83e8aab245de617494c3e3c976d0ac8117f05&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Male 3",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282431882172039168/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.44.44.54.png?ex=6a1f37c3&is=6a1de643&hm=55288a2c10bd9dd9ce103700bbb7daeaf2528036b4dcbbec8fdcd397b9b78921&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282431883627593851/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.45.05.89.png?ex=6a1f37c3&is=6a1de643&hm=8b571f41cf6a8bb0d6b0a93bd7be9508dcb804929f7a1b849fe52dfa2d40a177&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Male 2",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282431598104412251/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.49.50.16.png?ex=6a1f377f&is=6a1de5ff&hm=aece940b96352829328bf9b3ba26b35b0e912567789ca8ba8ca1de46309b972e&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282431599375417515/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.49.57.17.png?ex=6a1f377f&is=6a1de5ff&hm=32e0d2ad146f2e712ac4f68d2755f3a313a7d916eaaaa0d8e4751dfd67ad5e13&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Male",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282430490434994237/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.45.47.22.png?ex=6a1f3677&is=6a1de4f7&hm=33fa25372bc391ff05d7d49b744aea3c97d685e9a2a4131331bd1fce43deb045&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282430491949269073/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_18.45.55.33.png?ex=6a1f3677&is=6a1de4f7&hm=e6e4210ed36d3d1a5586a949cc8138662fb98c5628c44396cfa7e4dc51cbe680&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Male 12",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1282399470952382494/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_19.04.33.41.png?ex=6a1f1993&is=6a1dc813&hm=26d03f9f41590a363f67bf7384784b37a9aae4a7ffffdb50976c69378f883eea&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1282399472231518228/Grand_Theft_Auto_V_Screenshot_2024.09.03_-_19.04.40.67.png?ex=6a1f1994&is=6a1dc814&hm=50da1855c1143e76ce2e40383556811d16fdec767a203f0894173d783f9d6589&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Female 5",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1365801233532583946/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.35.30.20.png?ex=6a1f4a85&is=6a1df905&hm=c7e703ac5742c1be8661190e891ed38c0eb96ddba6df71b41d30d0a4606afd5a&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1365801233532583946/Grand_Theft_Auto_V_Screenshot_2025.04.18_-_22.35.30.20.png?ex=6a1f4a85&is=6a1df905&hm=c7e703ac5742c1be8661190e891ed38c0eb96ddba6df71b41d30d0a4606afd5a&=&format=webp&quality=lossless&width=1756&height=856"
+    },
+    {
+      name:  "Child Female 4",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1313907701742305301/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.47.42.37.png?ex=6a1f0767&is=6a1db5e7&hm=2d932c4e059b927d3dbe07f6dd10f4e30d5fb08d5e5c34c556ee896f7bf7b510&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1313907702799274127/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.47.49.58.png?ex=6a1f0767&is=6a1db5e7&hm=6887e3ad2435cf879e8ad04bded7d228aaf0f44ef133b430512030013044669a&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Female 3",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1313904301264867429/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.51.51.19.png?ex=6a1f043c&is=6a1db2bc&hm=c8d6887b50e3c75a54b95b3be6901df98a97cd17ac2bc95cc071823b8c8cfea2&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1313904302435209278/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.51.58.42.png?ex=6a1f043c&is=6a1db2bc&hm=9b8d7aa29212899d95419674b53ba394b02bc97ac901aee4f8ecb448f26c25db&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Female 2",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1313902698654994543/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.51.08.48.png?ex=6a1f02be&is=6a1db13e&hm=1ec2ecce64d0486a5cc11a543c94ba5803f19c7bdc2f68a982a4735beb7dbd10&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1313902699992973373/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.51.23.81.png?ex=6a1f02be&is=6a1db13e&hm=36ce88b9768e46a42356c07f94f412b189aab5bc2210dc7c8de1b6baf3e215c2&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Female 1",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1313895557290528818/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.47.12.07.png?ex=6a1efc17&is=6a1daa97&hm=be413876a6cbf7c0084ccf1d280a6563ccca37312e4974a2538d83ba18e3684c&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1313895558422986772/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.47.32.61.png?ex=6a1efc18&is=6a1daa98&hm=938a4c4f563d2b35d477e12d0d97800a0036c88a0c452f4f857940d11b0b6211&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    {
+      name:  "Child Female",
+      price: "$12.000",
+      img:   "https://media.discordapp.net/attachments/1231275081322336256/1312923252389056542/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.46.35.40.png?ex=6a1f6710&is=6a1e1590&hm=6b3adeaf6e58a852f6df269bc61cc62585296927bc891489fc4a714fbf8c8f1e&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1231275081322336256/1312923253655867423/Grand_Theft_Auto_V_Screenshot_2024.11.16_-_16.46.42.66.png?ex=6a1f6710&is=6a1e1590&hm=e5b268775660ea2a1454732d3cf95c1481c1f5b42e128016cb04d06d02535d2f&=&format=webp&quality=lossless&width=1750&height=856"
+    },
+    ],
+
+  /* ══════════ OTROS ══════════ */
+  Otros: [
+    {
+      name:  "Art the Clown",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511182014970204380/Grand_Theft_Auto_V_Screenshot_2025.03.13_-_18.40.10.61.png?ex=6a1f856c&is=6a1e33ec&hm=ad29eab77fbd34f2aa0cd35b625a4b4ef0a3be9f1ad1d3af192d4cb23c9d77de&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511182015523979324/Grand_Theft_Auto_V_Screenshot_2025.03.13_-_18.40.55.38.png?ex=6a1f856c&is=6a1e33ec&hm=6cf07a3d39b302f79586fdbe0a751cbf11f805194601d76f24f1c666412357b2&=&format=webp&quality=lossless&width=1756&height=856"
+    },
+    {
+      name:  "Doctor Otto Octavius (Spider-Man No Way Home)",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511180849545220187/Grand_Theft_Auto_V_Screenshot_2024.10.23_-_12.52.16.89.png?ex=6a1f8456&is=6a1e32d6&hm=e5d5a49598a46c16aa454720d5ec7b283aa4656caedb93029d499cdb5cbea88d&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511180850140676127/Grand_Theft_Auto_V_Screenshot_2024.10.23_-_12.52.33.40.png?ex=6a1f8457&is=6a1e32d7&hm=498f87b6542f08c3c8ebda421d813b279a3a46252ade505ec20ac68ed7990728&=&format=webp&quality=lossless&width=1756&height=856"
+    }, 
+    {
+      name:  "El chavo del ocho",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511179739291848826/Grand_Theft_Auto_V_Screenshot_2024.07.22_-_18.24.28.29.png?ex=6a1f834e&is=6a1e31ce&hm=325b0ec276c00152ab25723dd6ed0efe6583f2410163536cfa16af3a90ed0ab2&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511179739564347392/Grand_Theft_Auto_V_Screenshot_2024.07.22_-_18.24.35.18.png?ex=6a1f834e&is=6a1e31ce&hm=c2b50d36c61024188e744037b02019888ab8a448080fd00a7d6437fc5ef0cba9&=&format=webp&quality=lossless&width=1756&height=856"
+    }, 
+    {
+      name:  "Miles Morales (Spider-Man PS5 Main Suit)",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511179657511309503/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_20.47.30.47.png?ex=6a1f833a&is=6a1e31ba&hm=206e24e12cc75d0d9a3a57632c75dc07045600622afd58d15c7181b8aaeb131d&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511179658216083547/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_20.47.53.10.png?ex=6a1f833a&is=6a1e31ba&hm=f73d86c418fc0d3ff5cbd13cd854cb9151b15ecb9144382ddc20e68a3b4c48cf&=&format=webp&quality=lossless&width=1756&height=856"
+    }, 
+    {
+      name:  "Tarzan",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511179373904924732/Grand_Theft_Auto_V_Screenshot_2024.07.14_-_16.05.58.53.png?ex=6a1f82f7&is=6a1e3177&hm=81ab1414942da88308c87e612399a2a4570ab4a1a0124d6a2fe09447efc2b8b8&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511179374181744682/Grand_Theft_Auto_V_Screenshot_2024.07.14_-_16.06.12.49.png?ex=6a1f82f7&is=6a1e3177&hm=543da5db11f4c09ecdf52df39cc5f975f778fe39f5e572fbc01b0a101458a306&=&format=webp&quality=lossless&width=1756&height=856"
+    }, 
+    {
+      name:  "Mr Pepe",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511179276110663810/Grand_Theft_Auto_V_Screenshot_2024.07.14_-_16.01.17.78.png?ex=6a1f82df&is=6a1e315f&hm=e5fbbcb6c659312df3039eb3027f4049d2f4d33e6defe4c39ac384b126f30ab5&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511179277100519554/Grand_Theft_Auto_V_Screenshot_2024.07.14_-_16.01.35.46.png?ex=6a1f82e0&is=6a1e3160&hm=f7c29cf94183dbe5fd19ea5c6ce46092a1e794532350505611c3d21f31f07be1&=&format=webp&quality=lossless&width=1756&height=856"
+    }, 
+    {
+      name:  "Dash Parr (The Incredibles)",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511178149944365056/Grand_Theft_Auto_V_Screenshot_2024.06.21_-_16.05.24.33.png?ex=6a1f81d3&is=6a1e3053&hm=d2860240f9217ac6acd7d5c19f36065563ffb10be7aed1dc98d2b9c607b01f88&=&format=webp&quality=lossless&width=1744&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511178150216732772/Grand_Theft_Auto_V_Screenshot_2024.06.21_-_16.05.32.93.png?ex=6a1f81d3&is=6a1e3053&hm=b2b22184a44e4d2ba8c5803577349a3f0833ac3f7fbb77ade8d03ea36acedc2c&=&format=webp&quality=lossless&width=1744&height=856"
+    }, 
+    {
+      name:  "Courage the Cowardly Dog",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511178113529155654/Grand_Theft_Auto_V_Screenshot_2024.06.21_-_16.04.41.89.png?ex=6a1f81ca&is=6a1e304a&hm=ba9a20853ff3409154c88caea8e4388cba542c9b2df2ea2525c63ff235dedaaf&=&format=webp&quality=lossless&width=1744&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511178113864831117/Grand_Theft_Auto_V_Screenshot_2024.06.21_-_16.04.48.99.png?ex=6a1f81ca&is=6a1e304a&hm=a9388c1d0643beafcc5637249d9a45b19985340d2586f26fa0a32d198b1b3316&=&format=webp&quality=lossless&width=1744&height=856"
+    }, 
+    {
+      name:  "Boo (Monsters Inc.)",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511178073716817960/Grand_Theft_Auto_V_Screenshot_2024.06.21_-_15.56.16.35.png?ex=6a1f81c1&is=6a1e3041&hm=e91062cb775e00426ca49d088af2925baf7ca90998f509cc6d5aeb1216d8c68c&=&format=webp&quality=lossless&width=1744&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511178074157355080/Grand_Theft_Auto_V_Screenshot_2024.06.21_-_15.56.23.53.png?ex=6a1f81c1&is=6a1e3041&hm=1f419542056109f729faf08d2e83da61dfb462522ea6454713d97f20abc31b96&=&format=webp&quality=lossless&width=1744&height=856"
+    }, 
+    {
+      name:  "Baymax",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511178032730079345/Grand_Theft_Auto_V_Screenshot_2024.06.21_-_15.53.54.17.png?ex=6a1f81b7&is=6a1e3037&hm=7bf58a5a64638645a7b6d37187d216cbcac773a534e074f2f7fcf175d1158648&=&format=webp&quality=lossless&width=1744&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511178033036529725/Grand_Theft_Auto_V_Screenshot_2024.06.21_-_15.54.01.92.png?ex=6a1f81b7&is=6a1e3037&hm=799f2268d7367c6696d62777a468026da7ceb8fcce497ba5d78569a656083dca&=&format=webp&quality=lossless&width=1744&height=856"
+    }, 
+    {
+      name:  "Barney El Dinosaurio",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511178002363449485/Grand_Theft_Auto_V_Screenshot_2024.06.21_-_15.52.27.06.png?ex=6a1f81b0&is=6a1e3030&hm=7273867672fbea91dfa625247e587c50168c7fbbdb6e3b25fd2172bfba9b1620&=&format=webp&quality=lossless&width=1744&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511178002627825704/Grand_Theft_Auto_V_Screenshot_2024.06.21_-_15.52.34.64.png?ex=6a1f81b0&is=6a1e3030&hm=e7aa79b159a4e214041ec35aeb5faa4bc7b5bc61e9c2d6b373df66454ac7a4a1&=&format=webp&quality=lossless&width=1744&height=856"
+    }, 
+    {
+      name:  "Krillin",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511177947363672094/Grand_Theft_Auto_V_Screenshot_2024.06.29_-_15.16.44.87.png?ex=6a1f81a2&is=6a1e3022&hm=b92c919691b59067b03ba5356c8a1e1e5f10fdeebeff2647b120e740f5fc314b&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511177947682308176/Grand_Theft_Auto_V_Screenshot_2024.06.29_-_15.16.52.20.png?ex=6a1f81a3&is=6a1e3023&hm=99ceee8c6fd1c4f41fd798d2764b48322c2980c81ec10774657ba8d6f87f7e60&=&format=webp&quality=lossless&width=1750&height=856"
+    }, 
+    {
+      name:  "Innocent Buu",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511177884625010951/Grand_Theft_Auto_V_Screenshot_2024.06.21_-_16.10.50.96.png?ex=6a1f8194&is=6a1e3014&hm=2142120add0fdf6bce0bbb1f550b0ea1507e11b9179aab0225884ea4e7a8cb5a&=&format=webp&quality=lossless&width=1744&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511177884981661706/Grand_Theft_Auto_V_Screenshot_2024.06.21_-_16.10.59.16.png?ex=6a1f8194&is=6a1e3014&hm=3ceb6a040f86b89ea8f3edcbfd1933d4d1a6641eaa7b0be2c93cd5be3b0461a8&=&format=webp&quality=lossless&width=1744&height=856"
+    }, 
+    {
+      name:  "Kid Goku",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511177659886075955/Grand_Theft_Auto_V_Screenshot_2024.06.13_-_15.11.58.94.png?ex=6a1f815e&is=6a1e2fde&hm=b7f75af3686b706ffe33cd78eeada117681e28aec0ce04ae6019b07eb089e15e&=&format=webp&quality=lossless&width=1744&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511177660372619284/Grand_Theft_Auto_V_Screenshot_2024.06.13_-_15.12.07.46.png?ex=6a1f815e&is=6a1e2fde&hm=249275fa61bc1463cd0767981d0adb31abace6eb585b1c769dc22db8f9860a2d&=&format=webp&quality=lossless&width=1744&height=856"
+    }, 
+    {
+      name:  "Bad Bunny",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511177603015512064/Grand_Theft_Auto_V_Screenshot_2024.06.13_-_14.54.19.49.png?ex=6a1f8150&is=6a1e2fd0&hm=1cb1c89d83775fc2e1d6a299d83cb02c66075905544e3475cbe5c8d81761abb8&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511177603678081085/Grand_Theft_Auto_V_Screenshot_2024.06.13_-_14.54.38.45.png?ex=6a1f8151&is=6a1e2fd1&hm=3a29e02fb0fa3bedf9738452fcaacf9a24f250f9bbb0f4909bb1585fabc6ae86&=&format=webp&quality=lossless&width=1750&height=856"
+    }, 
+    {
+      name:  "Marshmello (Fortnite)",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511177575970504936/Grand_Theft_Auto_V_Screenshot_2024.06.13_-_15.16.58.54.png?ex=6a1f814a&is=6a1e2fca&hm=782c5f9f0355aae5239d3943c29431ce9a94b38140e422b9f49efa447a47e868&=&format=webp&quality=lossless&width=1744&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511177576792588499/Grand_Theft_Auto_V_Screenshot_2024.06.13_-_15.17.21.49.png?ex=6a1f814a&is=6a1e2fca&hm=a731078de0669121ca3eaecd444fb177867531b9a5e45dc32be827564250e7a4&=&format=webp&quality=lossless&width=1744&height=856"
+    }, 
+    {
+      name:  "Gordon Ramsay",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511177524934213713/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_20.46.52.52.png?ex=6a1f813e&is=6a1e2fbe&hm=730a84915336bcdac98dc78aee1340836c42a3776674dc2e4238531f6944597b&=&format=webp&quality=lossless&width=1756&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511177525554839652/Grand_Theft_Auto_V_Screenshot_2024.06.03_-_20.47.08.63.png?ex=6a1f813e&is=6a1e2fbe&hm=6b85051b1bcd876fb99e66cab88ba996f2f20c1b1bdefc570126ea4e981e0ea9&=&format=webp&quality=lossless&width=1756&height=856"
+    }, 
+    {
+      name:  "The Incredible Hulk (Marvel Duel)",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511177457569632276/Grand_Theft_Auto_V_Screenshot_2024.05.10_-_19.40.31.04.png?ex=6a1f812e&is=6a1e2fae&hm=40cde7efdcb15b776c6270faf462356181ac0b29e1647e0620a590446d66ce45&=&format=webp&quality=lossless&width=1768&height=839",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511177458060103781/Grand_Theft_Auto_V_Screenshot_2024.05.10_-_19.40.46.90.png?ex=6a1f812e&is=6a1e2fae&hm=645031e1182729bcaacf741677e8b6a05c44baa98e128194472f73f3b38d5f4b&=&format=webp&quality=lossless&width=1768&height=842"
+    }, 
+    {
+      name:  "The Amazing Spider-Man (Comics Version)",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511177429610139658/Grand_Theft_Auto_V_Screenshot_2024.05.10_-_20.06.37.67.png?ex=6a1f8127&is=6a1e2fa7&hm=d38e493cd67777afb4e56232d388eedc1ff53e1910f85138dcd7db02237c8ad6&=&format=webp&quality=lossless&width=1768&height=836",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511177430369308693/Grand_Theft_Auto_V_Screenshot_2024.05.10_-_20.06.54.11.png?ex=6a1f8127&is=6a1e2fa7&hm=cb1f372f8d1c221915e587f7d50d8a23fb3157869d06ee7b8a12cd230f79a298&=&format=webp&quality=lossless&width=1768&height=836"
+    }, 
+    {
+      name:  "Superman - New 52",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511176522772385803/Grand_Theft_Auto_V_Screenshot_2024.03.29_-_19.10.56.78.png?ex=6a1f804f&is=6a1e2ecf&hm=bf5fd02b2fb0ef8fd530dca7260785b740bf7df7f27a030c2273e2244fe1e0c4&=&format=webp&quality=lossless&width=1768&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511176523485413456/Grand_Theft_Auto_V_Screenshot_2024.03.29_-_19.11.11.92.png?ex=6a1f804f&is=6a1e2ecf&hm=47616d398b537858e1909bce32a9267e1de80f3649119c4fc5b0881fdd843782&=&format=webp&quality=lossless&width=1756&height=856"
+    }, 
+    {
+      name:  "Captain America (MCU Endgame Version)",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511176164259922020/Grand_Theft_Auto_V_Screenshot_2024.04.14_-_22.47.10.42.png?ex=6a1f7ff9&is=6a1e2e79&hm=399d0dd5777edd8c039cba7556521882ef3cdf29c7c4a840b3e00074605490d2&=&format=webp&quality=lossless&width=1768&height=845",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511176164843065405/Grand_Theft_Auto_V_Screenshot_2024.04.14_-_22.47.36.78.png?ex=6a1f7ff9&is=6a1e2e79&hm=79a58eed254da71a808e784b6e23d7152706c9e80f2afc7e6eaa2d5b559f5f31&=&format=webp&quality=lossless&width=1768&height=836"
+    }, 
+    {
+      name:  "Black Panther MCU",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511176042100949082/Grand_Theft_Auto_V_Screenshot_2024.04.04_-_17.36.39.63.png?ex=6a1f7fdc&is=6a1e2e5c&hm=aa5786167412382cb4540edea8f6a3b3f79b0cc87a80d65ad47886f328c52aba&=&format=webp&quality=lossless&width=1768&height=842",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511176042709254316/Grand_Theft_Auto_V_Screenshot_2024.04.04_-_17.37.22.04.png?ex=6a1f7fdc&is=6a1e2e5c&hm=3aae9b41d38037c84a47bddcd9b4ff8b57c1c1094165c87f67de9d8afe9e13bd&=&format=webp&quality=lossless&width=1768&height=845"
+    },
+    {
+      name:  "Venom - Lethal Protector (Let There Be Carnage)",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511175958399549581/Grand_Theft_Auto_V_Screenshot_2024.03.29_-_19.18.56.43.png?ex=6a1f7fc8&is=6a1e2e48&hm=1e9046924a67e605a8b3b8887cd9dca1fdd6f859bb193c9463c3bc45b32aa97f&=&format=webp&quality=lossless&width=1762&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511175959061987459/Grand_Theft_Auto_V_Screenshot_2024.03.29_-_19.20.04.18.png?ex=6a1f7fc8&is=6a1e2e48&hm=669c57bd874a1baaa442e9b6844cb85cd5c15faa4168c17d62168325c52b0ea9&=&format=webp&quality=lossless&width=1756&height=856"
+    },
+    {
+      name:  "Vaccine Man (One Punch Man)",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511175682414084176/Grand_Theft_Auto_V_Screenshot_2024.04.14_-_22.20.55.30.png?ex=6a1f7f86&is=6a1e2e06&hm=2fb24bbed3778795d499128e4bdd59465952be59cf7751d797ee4d3ffa0d0c2a&=&format=webp&quality=lossless&width=1768&height=842",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511175683202617434/Grand_Theft_Auto_V_Screenshot_2024.04.14_-_22.21.12.53.png?ex=6a1f7f87&is=6a1e2e07&hm=c8d52a6955d4d9534dde6e71e1f186e791710c1b28ac8ef32f5a88b1d08b3c4b&=&format=webp&quality=lossless&width=1768&height=842"
+    },
+    {
+      name:  "The Batman - Year Three Concept",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511176687864381560/Grand_Theft_Auto_V_Screenshot_2024.03.29_-_19.44.08.51.png?ex=6a1f8076&is=6a1e2ef6&hm=931fe4db1dbbad1b04431e5ea936c2eea897c61b89b20dd51e410d2171da026b&=&format=webp&quality=lossless&width=1750&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511176688644395198/Grand_Theft_Auto_V_Screenshot_2024.03.29_-_19.44.25.26.png?ex=6a1f8076&is=6a1e2ef6&hm=0aaa9ee00c785b0ee59dd4670f23d2f2fe398e1901a3ed2f8960006fa4f672fa&=&format=webp&quality=lossless&width=1744&height=856"
+    },
+    {
+      name:  "Flash Insurgent",
+      price: "$28.000",
+      img:   "https://media.discordapp.net/attachments/1460018677335462174/1511176634408112218/Grand_Theft_Auto_V_Screenshot_2024.03.29_-_19.36.52.34.png?ex=6a1f8069&is=6a1e2ee9&hm=04804d4792fdc3c8fdb2ead4c24fcf977c4a5cd1596fe3dc90ec4cd81d07c63a&=&format=webp&quality=lossless&width=1768&height=856",
+      imgB:  "https://media.discordapp.net/attachments/1460018677335462174/1511176634949173329/Grand_Theft_Auto_V_Screenshot_2024.03.29_-_19.37.07.91.png?ex=6a1f806a&is=6a1e2eea&hm=9c1605b695536a91f62ce01254ef4b0649a599cfff9150d0aefc648058d5f68b&=&format=webp&quality=lossless&width=1756&height=856"
+    },
+    ]
+};
+
+function openLightbox(src) {
+  event.stopPropagation();
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeLightbox(); closeModal(); }
+});
+
+/* ══════════════════ LÓGICA ══════════════════ */
+const CATS = {
+nino:        'Categoría: Niño',
+nina:        'Categoría: Niña',   
+Adolescentes:'Categoría:Adolescentes',
+Otros:        'Categoría: Otros'
+};
+
+function badgeHTML(b) {
+  if (!b) return '';
+  const map = {
+    new:  ['badge-new',  'NEW'],
+    hot:  ['badge-hot',  '🔥 HOT'],
+    rare: ['badge-rare', '★ RARE']
+  };
+  const [cls, txt] = map[b] || ['badge-new', b];
+  return `<span class="badge ${cls}">${txt}</span>`;
+}
+
+function buildGrid(cat) {
+  const el = document.getElementById('grid-' + cat);
+  el.innerHTML = PEDS[cat].map((p, i) => {
+    const hasImg = p.img && p.img.trim() !== '';
+    const visual = hasImg
+      ? `<img src="${p.img}" alt="${p.name}" loading="lazy">`
+      : `<div class="placeholder">${p.emoji}</div>`;
+    return `
+      <div class="ped-card" onclick="openModal('${cat}',${i})">
+        <div class="ped-img">
+          ${visual}
+          ${badgeHTML(p.badge)}
+        </div>
+        <div class="ped-info">
+          <div class="ped-name">${p.name}</div>
+          <div class="ped-price">${p.price}<small>in-game</small></div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+['nino','nina','Adolescentes','Otros'].forEach(buildGrid);
+
+function showTab(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  el.classList.add('active');
+}
+
+function openModal(cat, idx) {
+  const p = PEDS[cat][idx];
+  const hasImg = p.img && p.img.trim() !== '';
+
+  document.getElementById('m-name').textContent  = p.name;
+  document.getElementById('m-cat').textContent   = CATS[cat];
+  document.getElementById('m-desc').textContent  = p.desc;
+  document.getElementById('m-price').textContent = p.price;
+  document.getElementById('m-badge').innerHTML   = badgeHTML(p.badge);
+
+  const photos = document.getElementById('m-photos');
+  const emoji  = document.getElementById('m-emoji');
+
+  if (hasImg) {
+    document.getElementById('m-front').src = p.img;
+    document.getElementById('m-back').src  = (p.imgB && p.imgB.trim()) ? p.imgB : p.img;
+    photos.style.display = 'flex';
+    emoji.style.display  = 'none';
+  } else {
+    emoji.textContent    = p.emoji;
+    photos.style.display = 'none';
+    emoji.style.display  = 'block';
+  }
+
+  document.getElementById('modalWrap').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalWrap').classList.remove('open');
+}
+
+function bgClose(e) {
+  if (e.target === document.getElementById('modalWrap')) closeModal();
+}
+</script>
+</body>
+</html>
